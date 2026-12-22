@@ -3,8 +3,8 @@ My first emulator project.
 It passes most common test roms like CORAX and FLAGS. Quirks can be toggled through command-line switches (see below).
 ## Screenshots
 ![](https://raw.githubusercontent.com/Stelios333/chip-8-cpp/master/screenshots/flags.png)
-![](https://raw.githubusercontent.com/Stelios333/chip-8-cpp/master/screenshots/invaders.jpg)
-![](https://raw.githubusercontent.com/Stelios333/chip-8-cpp/master/screenshots/test_suite.jpg)
+![](https://raw.githubusercontent.com/Stelios333/chip-8-cpp/master/screenshots/invaders.png)
+![](https://raw.githubusercontent.com/Stelios333/chip-8-cpp/master/screenshots/test_suite.png)
 ## Command-line flags
 Normal usage: ./Chip8_Emulator <path_to_rom>\
 -sq \
