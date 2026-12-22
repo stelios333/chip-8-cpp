@@ -280,7 +280,7 @@ int main(int argc, char *argv[])
         SDL_Quit();
         return 1;
     }
-    const char* help_message = "p = pause, o = step, tab = fast forward, r = reset";
+    const char* help_message = "p = pause, o = step, tab = fast forward, ctrl+r = reset";
     get_text_and_rect(renderer, 5, window_height-23, (char*) help_message, Sans, &text_texture, &help_text_rect, static_cast<Uint32>(main_rect.w));
 
 
@@ -324,6 +324,9 @@ int main(int argc, char *argv[])
 
             if (event.type == SDL_KEYDOWN)
             {
+
+                    
+                
                 if (debug_mode){
                     if (event.key.keysym.sym == SDLK_DOWN) {
                         if (mem_view_offset < 4096 - mem_view_bytes) {
@@ -352,24 +355,17 @@ int main(int argc, char *argv[])
                         }
                     }
                 }
-                if (event.key.keysym.sym == SDLK_r) {
-                    chip8.reset();
-                    if (!chip8.load_rom(argv[1]))
-                    {
-                        std::cerr << "ROM could not be reloaded. File probably deleted or moved.\n";
-                        return 1;
-                    }
-                    chip8.set_draw_flag(true);
-                }
 
-                if (event.key.keysym.sym == SDLK_r) {
-                    chip8.reset();
-                    if (!chip8.load_rom(argv[1]))
-                    {
-                        std::cerr << "ROM could not be reloaded. File probably deleted or moved.\n";
-                        return 1;
+                if (event.key.keysym.mod & KMOD_LCTRL) {
+                    if (event.key.keysym.sym == SDLK_r) {
+                        chip8.reset();
+                        if (!chip8.load_rom(argv[1]))
+                        {
+                            std::cerr << "ROM could not be reloaded. File probably deleted or moved.\n";
+                            return 1;
+                        }
+                        chip8.set_draw_flag(true);
                     }
-                    chip8.set_draw_flag(true);
                 }
                 if (event.key.keysym.sym == SDLK_p) {
                     chip8.set_paused(!chip8.get_paused());
@@ -420,9 +416,9 @@ int main(int argc, char *argv[])
                 }
             }
 
-            if (event.type == SDL_KEYUP)
+            else if (event.type == SDL_KEYUP)
             {
-
+                std::cout << "rls\n";
                 if (event.key.keysym.sym == SDLK_TAB) {
                     fast_forward = 0;
                 }
@@ -430,6 +426,7 @@ int main(int argc, char *argv[])
                 {
                     if (event.key.keysym.sym == keymap[i])
                     {
+                        
                         chip8.set_keypad_value(i, 0);
                     }
                 }
