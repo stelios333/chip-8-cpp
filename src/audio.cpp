@@ -9,7 +9,7 @@ const double FREQUENCY = 440.0;
 void ToneGenerator::audio_callback(void* userdata, Uint8* stream, int len) {
     AudioData* data = static_cast<AudioData*>(userdata);
     Sint16* buffer = reinterpret_cast<Sint16*>(stream);
-    int samples = len / sizeof(Sint16);  // number of samples (mono)
+    int samples = len / static_cast<int>(sizeof(Sint16));  // number of samples (mono)
     
     for (int i = 0; i < samples; ++i) {
         if (data->playing && *data->playing) {

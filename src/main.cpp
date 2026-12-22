@@ -272,7 +272,7 @@ int main(int argc, char *argv[])
     }
 
     TTF_Init();
-    SDL_RWops* fontRW = SDL_RWFromConstMem(NotoSansMono_ttf, NotoSansMono_ttf_len);
+    SDL_RWops* fontRW = SDL_RWFromConstMem(NotoSansMono_ttf, (int) NotoSansMono_ttf_len);
 
     TTF_Font* Sans = TTF_OpenFontRW(fontRW, 1, 16);
     if (Sans == nullptr) {
@@ -519,11 +519,11 @@ int main(int argc, char *argv[])
         if (chip8.get_draw_flag() ) {
             chip8.set_draw_flag(0);
             if (!fast_forward && elapsed < 0.007) {
-                usleep(7000-(elapsed*1000000));
+                usleep(7000-static_cast<unsigned>(elapsed*1000000));
             }
         } else if (!fast_forward&&elapsed < 0.0015) {
             
-            usleep(1500-(elapsed*1000000));
+            usleep(1500-static_cast<unsigned>(elapsed*1000000));
         } 
         start = std::chrono::steady_clock::now();
     }
